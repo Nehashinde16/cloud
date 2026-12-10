@@ -3,7 +3,7 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: home-hpa
 spec:
-  scaleTargateRef:
+  scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
     name: home-deployment
