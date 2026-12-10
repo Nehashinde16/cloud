@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-deployment
+spec:
+  replicas: 1
+  selectors: 
+    matchlabels:
+      app: home
+  template:
+    metadata:
+      labels:
+        app: home
+    spec:
+      containers:
+      - name: home-containers     
+        image: mayurpandit25/home:v1 
+        ports: 
+          - cpntainerPort: 80
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        limits:
+            cpu: 100m
+            memory : 256Mi
+      
+             

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mobile-deployment
+spec:
+  replicas: 1
+  selectors: 
+    matchlabels:
+      app: mobile
+  template:
+    metadata:
+      labels:
+        app: mobile
+    spec:
+      containers:
+      - name: mobile-containers     
+        image: mayurpandit25/mobile:v1 
+        ports: 
+          - cpntainerPort: 80
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        limits:
+            cpu: 100m
+            memory : 256Mi
+      
+             
